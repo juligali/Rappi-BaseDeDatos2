@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rappi | Gestión de pedidos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <span class="brand-logo">Rappi</span>
+          <span class="eyebrow">operaciones</span>
+        </div>
+        <h1>Gestión de pedidos y entregas</h1>
+      </div>
+      <nav class="tabs" aria-label="Vistas principales">
+        <button class="tab active" data-view="pedidos">Pedidos</button>
+        <button class="tab" data-view="tracking">Tracking</button>
+        <button class="tab" data-view="datos">Bases de datos</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="summary-grid" id="summary-grid" aria-label="Resumen operativo">
+        <article>
+          <span>Pedidos activos</span>
+          <strong id="metric-orders">0</strong>
+        </article>
+        <article>
+          <span>Ingresos</span>
+          <strong id="metric-revenue">$0</strong>
+        </article>
+        <article>
+          <span>Comercios</span>
+          <strong id="metric-stores">0</strong>
+        </article>
+        <article>
+          <span>Repartidores</span>
+          <strong id="metric-couriers">0</strong>
+        </article>
+      </section>
+
+      <section class="view active" id="view-pedidos">
+        <div class="section-heading">
+          <h2>Pedidos</h2>
+          <label class="search-box">
+            <span>Buscar</span>
+            <input id="search-input" type="search" placeholder="Cliente, comercio o estado">
+          </label>
+        </div>
+        <form class="create-order" id="create-order-form">
+          <div>
+            <h3>Crear pedido</h3>
+          </div>
+          <label>
+            Cliente
+            <select id="order-user"></select>
+          </label>
+          <label>
+            Comercio
+            <select id="order-store"></select>
+          </label>
+          <label>
+            Producto
+            <select id="order-product"></select>
+          </label>
+          <label>
+            Repartidor
+            <select id="order-courier"></select>
+          </label>
+          <label>
+            Pago
+            <select id="order-payment">
+              <option>Tarjeta</option>
+              <option>Mercado Pago</option>
+              <option>Efectivo</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Crear pedido</button>
+          <p class="form-message" id="order-message"></p>
+        </form>
+        <div class="orders-layout">
+          <div class="orders-list" id="orders-list"></div>
+          <aside class="detail-panel" id="order-detail"></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-tracking">
+        <div class="section-heading">
+          <h2>Seguimiento en tiempo real</h2>
+          <span class="status-pill">NoSQL: ubicaciones + historial</span>
+        </div>
+        <div class="tracking-grid" id="tracking-grid"></div>
+      </section>
+
+      <section class="view" id="view-datos">
+        <div class="section-heading">
+          <h2>Modelo de datos</h2>
+          <span class="status-pill">Listo para conectar</span>
+        </div>
+        <div class="data-grid">
+          <article class="data-column">
+            <h3>SQL</h3>
+            <p>Datos estructurados y transaccionales.</p>
+            <ul>
+              <li>usuarios</li>
+              <li>comercios</li>
+              <li>productos</li>
+              <li>pedidos</li>
+              <li>pagos</li>
+              <li>repartidores</li>
+              <li>estados_entrega</li>
+            </ul>
+          </article>
+          <article class="data-column">
+            <h3>NoSQL</h3>
+            <p>Datos flexibles, rápidos y variables.</p>
+            <ul>
+              <li>ubicaciones_tiempo_real</li>
+              <li>historial_seguimiento</li>
+            </ul>
+          </article>
+          <article class="data-column">
+            <h3>Conexión actual</h3>
+            <p>El frontend consume <code>/api/dashboard</code>. Ese endpoint une los datos de MySQL y MongoDB para mostrarlos en el panel.</p>
+            <a class="doc-link" href="/api/schema-map" target="_blank" rel="noreferrer">Ver mapa JSON</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

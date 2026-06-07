@@ -1,0 +1,31 @@
+{
+  "ubicaciones_tiempo_real": {
+    "1001": {
+      "pedidoId": 1001,
+      "repartidorId": 2,
+      "lat": -34.5822,
+      "lng": -58.4251,
+      "precisionM": 12,
+      "actualizado": "2026-06-07T12:45:00-03:00"
+    }
+  },
+  "historial_seguimiento": {
+    "1001": [
+      {
+        "hora": "2026-06-07T11:35:00-03:00",
+        "evento": "Pedido confirmado"
+      },
+      {
+        "hora": "2026-06-07T12:17:00-03:00",
+        "evento": "Repartidor retiró el pedido"
+      }
+    ]
+  },
+  "recomendaciones_personalizadas": {
+    "1": {
+      "usuarioId": 1,
+      "productos": ["Combo doble cheddar", "Papas con cheddar", "Helado artesanal"],
+      "generadoPor": "preferencias_y_compras_previas"
+    }
+  }
+}

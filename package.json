@@ -1,0 +1,25 @@
+{
+  "name": "rappi-pedidos-entregas",
+  "version": "1.0.0",
+  "description": "Sitio web para gestionar pedidos y entregas a domicilio con arquitectura preparada para SQL y NoSQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "mongo:seed": "powershell -ExecutionPolicy Bypass -File scripts/mongo-seed.ps1",
+    "mongo:check": "powershell -ExecutionPolicy Bypass -File scripts/mongo-check.ps1"
+  },
+  "dependencies": {
+    "mongodb": "^6.20.0",
+    "mysql2": "^3.15.3"
+  },
+  "keywords": [
+    "rappi",
+    "pedidos",
+    "entregas",
+    "sql",
+    "nosql"
+  ],
+  "author": "",
+  "license": "MIT"
+}
